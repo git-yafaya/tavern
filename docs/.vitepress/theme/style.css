@@ -32,16 +32,20 @@ body {
   font-size: 22px;
 }
 
-.VPHome .vp-doc h1 {
-  font-size: 36px;
-  line-height: 44px;
-}
-
 .dark {
   --vp-c-brand-1: #fb6f9c;
   --vp-c-brand-2: #ff8ab0;
   --vp-c-brand-3: #e12d70;
   --vp-c-brand-soft: rgba(251, 111, 156, 0.14);
+}
+
+/* 印章底色: 深色主题里品牌色偏浅, 白字压不住, 改用深一档 */
+:root {
+  --yt-seal-bg: var(--vp-c-brand-1);
+}
+
+.dark {
+  --yt-seal-bg: var(--vp-c-brand-3);
 }
 
 @media (min-width: 960px) {
@@ -95,12 +99,56 @@ body {
 .VPHome .vp-doc > div {
   max-width: 688px;
   margin: 0 auto;
-  padding-top: 48px;
+  padding-top: 56px;
+}
+
+/* 首屏: 放大的行书站名, 右侧一枚白字朱印 */
+.VPHome .vp-doc h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 44px;
+  line-height: 1.2;
+}
+
+/* 印章只是装饰, 用 / '' 让读屏软件跳过; 微微倾斜, 像手盖上去的 */
+.VPHome .vp-doc h1::after {
+  content: '娅' / '';
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--yt-seal-bg);
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+  transform: rotate(-4deg);
 }
 
 .VPHome .vp-doc h1 + p {
-  margin-top: 8px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.8;
   color: var(--vp-c-text-2);
+}
+
+@media (min-width: 768px) {
+  .VPHome .vp-doc > div {
+    padding-top: 96px;
+  }
+
+  .VPHome .vp-doc h1 {
+    gap: 20px;
+    font-size: 64px;
+  }
+
+  .VPHome .vp-doc h1::after {
+    width: 64px;
+    height: 64px;
+    font-size: 46px;
+  }
 }
 
 /* 关掉浏览器默认的点按高亮, 蓝色选中底和鼠标点击焦点框; 键盘焦点保留中性细环 */
