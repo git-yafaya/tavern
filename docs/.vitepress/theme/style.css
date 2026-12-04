@@ -24,6 +24,23 @@
   }
 }
 
+/* 顶栏没有导航菜单, 空间够用: 主题切换和 GitHub 链接在各种宽度下都直接显示, 不收进 ··· 或汉堡菜单 */
+.VPNavBar .content-body .appearance,
+.VPNavBar .content-body .social-links {
+  display: flex;
+  align-items: center;
+}
+
+.VPNavBar .content-body .social-links {
+  margin-left: 8px;
+}
+
+.VPNavBar .content-body .extra,
+.VPNavBar .content-body .hamburger,
+.VPNavBar .content-body .appearance + .social-links::before {
+  display: none;
+}
+
 /* 正文: 关掉右侧目录后仍保持易读的行宽; 标题收紧为 28 / 18 / 16 三级, 不加分隔线 */
 .VPDoc .content-container {
   max-width: 688px;
