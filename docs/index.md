@@ -8,7 +8,7 @@ author:
       href: https://github.com/git-yafaya
 ---
 
-# Yafaya Tavern <HomeSeal />
+<h1>Yafaya Tavern <HomeSeal /></h1>
 
 <HomeAuthor>
 
