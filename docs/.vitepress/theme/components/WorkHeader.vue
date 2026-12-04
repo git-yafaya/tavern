@@ -69,10 +69,10 @@ const links = computed(() => frontmatter.value.links || []);
 
 .yt-header-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: -0.02em;
+  font-family: var(--yt-font-family-title);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 44px;
   color: var(--vp-c-text-1);
 }
 

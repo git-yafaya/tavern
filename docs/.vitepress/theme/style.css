@@ -9,6 +9,32 @@
 
   --vp-code-color: var(--vp-c-text-1);
   --vp-sidebar-bg-color: var(--vp-c-bg);
+
+  --vp-font-family-base: 'LXGW WenKai', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji';
+  --yt-font-family-title: 'Zhi Mang Xing', var(--vp-font-family-base);
+}
+
+/* 文楷只引入常规体, 默认主题关掉了人工加粗, 这里打开, 让小节标题和加粗文字有粗细区分 */
+body {
+  font-synthesis: style weight;
+}
+
+/* 站名和首页标题用毛笔行书 (作品页标题在 WorkHeader 里); 行书只有一种字重, 字号比正文标题略大才压得住 */
+.VPNavBar .VPNavBarTitle .title,
+.VPHome .vp-doc h1 {
+  font-family: var(--yt-font-family-title);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.VPNavBar .VPNavBarTitle .title {
+  font-size: 22px;
+}
+
+.VPHome .vp-doc h1 {
+  font-size: 36px;
+  line-height: 44px;
 }
 
 .dark {
