@@ -25,6 +25,14 @@ const rows = computed(() =>
   ].filter((row) => row.text || row.requirements?.length),
 );
 const links = computed(() => frontmatter.value.links || []);
+
+const PLATFORM_BY_HOST = { 'github.com': 'github', 'discord.com': 'discord', 'discord.gg': 'discord' };
+
+// 按链接所在平台决定按钮配色, 认不出的平台 (含 github.io 上的文档站) 用品牌色
+function platformOf(href) {
+  const host = href.match(/^https?:\/\/(?:www\.)?([^/]+)/)?.[1];
+  return PLATFORM_BY_HOST[host] || 'brand';
+}
 </script>
 
 <template>
@@ -50,10 +58,13 @@ const links = computed(() => frontmatter.value.links || []);
         </div>
       </dl>
 
-      <!-- 第一个链接是主操作, 其余是次要的文字链接 -->
       <div v-if="links.length" class="yt-links">
-        <a :href="withBase(links[0].href)" class="yt-primary-btn">{{ links[0].label }}</a>
-        <a v-for="link in links.slice(1)" :key="link.label" :href="withBase(link.href)" class="yt-text-link">
+        <a
+          v-for="link in links"
+          :key="link.label"
+          :href="withBase(link.href)"
+          :class="['yt-btn', `yt-btn-${platformOf(link.href)}`]"
+        >
           {{ link.label }}
         </a>
       </div>
@@ -127,36 +138,39 @@ const links = computed(() => frontmatter.value.links || []);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 8px;
 }
 
-/* 文字用背景色: 浅色主题是白字, 深色主题是深字, 两边都和品牌色有足够对比度 */
-.yt-primary-btn {
+.yt-btn {
   display: inline-flex;
   align-items: center;
   height: 32px;
   padding: 0 14px;
   border-radius: 8px;
-  background: var(--vp-c-brand-1);
-  color: var(--vp-c-bg);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
-.yt-primary-btn:hover {
-  background: var(--vp-c-brand-2);
+.yt-btn:hover {
+  opacity: 0.85;
 }
 
-.yt-text-link {
-  font-size: 14px;
-  color: var(--vp-c-text-2);
-  text-decoration: none;
-  transition: color 0.2s ease;
+/* 品牌色和 GitHub 的文字都用背景色: 浅色主题是白字, 深色主题是深字, 两边对比度都够 */
+.yt-btn-brand {
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
 }
 
-.yt-text-link:hover {
-  color: var(--vp-c-text-1);
+/* GitHub 自己就是黑白配色, 跟着主题反色: 浅色主题近黑, 深色主题近白 */
+.yt-btn-github {
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+}
+
+.yt-btn-discord {
+  background: #5865f2;
+  color: #fff;
 }
 </style>
