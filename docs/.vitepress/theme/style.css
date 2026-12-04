@@ -164,6 +164,28 @@ textarea:focus-visible {
   outline: none;
 }
 
+/* 搜索弹窗打开时遮罩淡入, 搜索框淡入并轻微放大; 默认主题关闭时直接移除弹窗, 关闭不播动画 */
+.VPLocalSearchBox .backdrop {
+  animation: yt-fade-in 0.2s ease-out;
+}
+
+.VPLocalSearchBox .shell {
+  animation: yt-pop-in 0.2s ease-out;
+}
+
+@keyframes yt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yt-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 /* 换色扩散: 关掉视图过渡默认的整页交叉淡化, 改由 motion.js 让新画面从按钮处圆形展开 */
 ::view-transition-old(root),
 ::view-transition-new(root) {
