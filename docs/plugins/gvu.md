@@ -4,26 +4,20 @@ kind: 插件
 version: V0.3.0
 tags: [开发版]
 description: 让全局世界书拥有独立的楼层变量，与角色卡自带的 MVU 互不干扰。
+requires: [酒馆助手]
+license: MIT
+links:
+  - label: GitHub 仓库
+    href: https://github.com/git-yafaya/GlobalVariableUpdate
+  - label: Discord 发布帖
+    href: https://discord.com/channels/1134557553011998840/1577999830679167006
 ---
-
-# GlobalVarUpdate（GVU）
-
-<WorkMeta
-  :meta="[
-    { label: '运行环境', value: 'SillyTavern + 酒馆助手' },
-    { label: '许可证', value: 'MIT' }
-  ]"
-  :actions="[
-    { label: 'GitHub 仓库', href: 'https://github.com/git-yafaya/GlobalVariableUpdate', primary: true },
-    { label: 'Discord 发布帖', href: 'https://discord.com/channels/1134557553011998840/1577999830679167006' }
-  ]"
-/>
 
 ## 简介
 
 全局世界书不属于任何角色卡，原本没有地方记录自己的状态。安装 GVU 后，每本 GVU 世界书都有一份独立的楼层变量，可以像角色卡的 MVU 一样记录和更新数据，并随楼层回退。
 
-## 特点
+## 功能
 
 - **与 MVU 互不干扰**：GVU 不读写角色卡的 MVU 数据，同一个聊天可以同时使用两者。
 - **写法与 MVU 一致**：熟悉 MVU 的作者可以沿用相同的条目结构；切换、编辑或删除回复后，数据自动按正文重新计算。

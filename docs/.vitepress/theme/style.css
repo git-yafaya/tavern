@@ -1,15 +1,14 @@
-/* Yafaya Tavern 主题: 品牌色, 焦点与选中样式 */
+/* Yafaya Tavern 主题: 品牌色, 版式, 焦点与选中样式 */
 
+/* 品牌色只用于主按钮, 链接和选中状态 */
 :root {
   --vp-c-brand-1: #c81e5d;
   --vp-c-brand-2: #e12d70;
   --vp-c-brand-3: #b01750;
   --vp-c-brand-soft: rgba(200, 30, 93, 0.1);
 
-  --vp-home-hero-name-color: var(--vp-c-text-1);
-
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans SC', 'Inter', sans-serif;
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-sidebar-bg-color: var(--vp-c-bg);
 }
 
 .dark {
@@ -17,6 +16,48 @@
   --vp-c-brand-2: #ff8ab0;
   --vp-c-brand-3: #e12d70;
   --vp-c-brand-soft: rgba(251, 111, 156, 0.14);
+}
+
+@media (min-width: 960px) {
+  .VPSidebar {
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
+
+/* 正文: 关掉右侧目录后仍保持易读的行宽; 标题收紧为 28 / 18 / 16 三级, 不加分隔线 */
+.VPDoc .content-container {
+  max-width: 688px;
+}
+
+.vp-doc h1 {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.vp-doc h2 {
+  margin: 40px 0 12px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+
+.vp-doc h3 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* 首页: 与作品页同宽, 居中 */
+.VPHome .vp-doc > div {
+  max-width: 688px;
+  margin: 0 auto;
+  padding-top: 48px;
+}
+
+.VPHome .vp-doc h1 + p {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
 }
 
 /* 关掉浏览器默认的点按高亮, 蓝色选中底和鼠标点击焦点框; 键盘焦点保留中性细环 */

@@ -12,10 +12,10 @@ const labels = computed(() =>
 </script>
 
 <template>
-  <div class="yt-labels">
+  <span class="yt-labels">
     <span>{{ labels }}</span>
     <span v-if="work.nsfw" class="yt-labels-nsfw">NSFW</span>
-  </div>
+  </span>
 </template>
 
 <style scoped>

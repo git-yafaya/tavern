@@ -3,26 +3,20 @@ title: ST-YaKit-chat（纪实）
 kind: 插件
 version: V1.0.1
 description: 清理聊天中的思维链、状态栏等内容后导出为 TXT、Markdown、EPUB 或酒馆聊天文件，也可以由 AI 润色成连贯的正文。
+links:
+  - label: 新手上手指南
+    href: https://git-yafaya.github.io/ST-YaKit-chat/
+  - label: GitHub 仓库
+    href: https://github.com/git-yafaya/ST-YaKit-chat
+  - label: Discord 发布帖
+    href: https://discord.com/channels/1134557553011998840/1547797939806797894
 ---
-
-# ST-YaKit-chat（纪实）
-
-<WorkMeta
-  :meta="[
-    { label: '运行环境', value: 'SillyTavern 扩展' }
-  ]"
-  :actions="[
-    { label: '新手上手指南', href: 'https://git-yafaya.github.io/ST-YaKit-chat/', primary: true },
-    { label: 'GitHub 仓库', href: 'https://github.com/git-yafaya/ST-YaKit-chat' },
-    { label: 'Discord 发布帖', href: 'https://discord.com/channels/1134557553011998840/1547797939806797894' }
-  ]"
-/>
 
 ## 简介
 
 纪实是 YaKit 系列中的 SillyTavern 聊天记录扩展。导出前可以先预览效果，去掉思维链、状态栏等不需要的内容，再把当前聊天导出为文件；也可以让 AI 按指定文风，把聊天润色成连贯的正文。
 
-## 主要功能
+## 功能
 
 - **导出预览**：修改规则或设置后，立即看到导出效果。
 - **整理标签**：自动列出聊天中的标签（如 `<thinking>`），为每个标签选择保留或删除，不用手写正则。
