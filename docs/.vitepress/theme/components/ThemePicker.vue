@@ -1,7 +1,8 @@
 <script setup>
 // 顶栏配色切换: 点按钮在下方展开配色列表, 选中后写到 html 的 data-theme 并记在浏览器里
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY } from '../../themes.mjs';
+import { switchColors } from '../motion.js';
 
 const current = ref(DEFAULT_THEME);
 const open = ref(false);
@@ -14,11 +15,15 @@ onMounted(() => {
   current.value = THEMES.some(({ id }) => id === applied) ? applied : DEFAULT_THEME;
 });
 
-function choose(id) {
-  current.value = id;
-  document.documentElement.dataset.theme = id;
+// 新配色从点中的那一项扩散开; 菜单在换色的同时收起, 扩散出来的画面里就没有菜单
+function choose(id, event) {
   localStorage.setItem(THEME_STORAGE_KEY, id);
-  closeAndRefocus();
+  switchColors(event.currentTarget, async () => {
+    current.value = id;
+    document.documentElement.dataset.theme = id;
+    closeAndRefocus();
+    await nextTick();
+  });
 }
 
 function closeAndRefocus() {
@@ -83,7 +88,7 @@ onBeforeUnmount(() => listen(false));
             class="yt-theme-option"
             :class="{ 'is-current': theme.id === current }"
             :aria-pressed="theme.id === current"
-            @click="choose(theme.id)"
+            @click="choose(theme.id, $event)"
           >
             <span class="yt-theme-swatch" :style="{ background: theme.swatch }" aria-hidden="true" />
             {{ theme.name }}
@@ -168,15 +173,14 @@ onBeforeUnmount(() => listen(false));
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-.yt-menu-enter-active,
-.yt-menu-leave-active {
+/* 只有展开有过渡; 收起是立即的, 否则选配色时淡出中的菜单会被截进换色扩散的画面里 */
+.yt-menu-enter-active {
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
 }
 
-.yt-menu-enter-from,
-.yt-menu-leave-to {
+.yt-menu-enter-from {
   opacity: 0;
   transform: translateY(-4px);
 }

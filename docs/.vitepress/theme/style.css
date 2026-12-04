@@ -87,9 +87,24 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
+  width: fit-content;
   font-size: 44px;
   line-height: 1.2;
   text-shadow: var(--yt-title-shadow);
+}
+
+/* 鼠标移到标题上时印章抬起再压下, 像重新盖一次; 标题宽度收窄到文字和印章, 免得空白处也触发 */
+.VPHome .vp-doc h1:hover::after {
+  animation: yt-stamp 0.45s ease-out;
+}
+
+@keyframes yt-stamp {
+  35% {
+    transform: translateY(-6px) rotate(-10deg) scale(1.15);
+  }
+  70% {
+    transform: rotate(-2deg) scale(0.92);
+  }
 }
 
 /* 印章只是装饰, 用 / '' 让读屏软件跳过; 微微倾斜, 像手盖上去的 */
@@ -147,6 +162,13 @@ html {
 input:focus-visible,
 textarea:focus-visible {
   outline: none;
+}
+
+/* 换色扩散: 关掉视图过渡默认的整页交叉淡化, 改由 motion.js 让新画面从按钮处圆形展开 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
