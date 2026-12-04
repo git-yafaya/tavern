@@ -82,45 +82,14 @@ body {
   padding-top: 56px;
 }
 
-/* 首屏: 放大的行书站名, 右侧一枚竖排两字的白字朱印 */
+/* 首屏: 放大的行书站名, 右侧是印章组件 HomeSeal */
 .VPHome .vp-doc h1 {
   display: flex;
   align-items: center;
   gap: 16px;
-  width: fit-content;
   font-size: 44px;
   line-height: 1.2;
   text-shadow: var(--yt-title-shadow);
-}
-
-/* 鼠标移到标题上时印章抬起再压下, 像重新盖一次; 标题宽度收窄到文字和印章, 免得空白处也触发 */
-.VPHome .vp-doc h1:hover::after {
-  animation: yt-stamp 0.45s ease-out;
-}
-
-@keyframes yt-stamp {
-  35% {
-    transform: translateY(-6px) rotate(-10deg) scale(1.15);
-  }
-  70% {
-    transform: rotate(-2deg) scale(0.92);
-  }
-}
-
-/* 印章只是装饰, 用 / '' 让读屏软件跳过; 微微倾斜, 像手盖上去的 */
-.VPHome .vp-doc h1::after {
-  content: '娅娅' / '';
-  flex: none;
-  padding: 5px 4px;
-  border-radius: 5px;
-  background: var(--yt-seal-bg);
-  color: var(--yt-seal-fg);
-  box-shadow: var(--yt-seal-shadow);
-  text-shadow: none;
-  font-size: 22px;
-  line-height: 1;
-  writing-mode: vertical-rl;
-  transform: rotate(-4deg);
 }
 
 @media (min-width: 768px) {
@@ -131,12 +100,6 @@ body {
   .VPHome .vp-doc h1 {
     gap: 20px;
     font-size: 64px;
-  }
-
-  .VPHome .vp-doc h1::after {
-    padding: 7px 6px;
-    border-radius: 6px;
-    font-size: 30px;
   }
 }
 

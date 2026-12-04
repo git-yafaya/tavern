@@ -1,8 +1,9 @@
-// 主题入口: 在默认主题的作品页上下插入页头和相关作品, 在顶栏插入配色切换, 接上换色和换页动效, 注册首页组件
+// 主题入口: 在默认主题的作品页上下插入页头和相关作品, 在顶栏插入配色切换, 接上换色和换页动效, 注册首页组件 (作者名片, 印章, 作品目录)
 import { defineComponent, h, nextTick, provide, watch } from 'vue';
 import { useData, useRoute } from 'vitepress';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import HomeAuthor from './components/HomeAuthor.vue';
+import HomeSeal from './components/HomeSeal.vue';
 import ThemePicker from './components/ThemePicker.vue';
 import WorkHeader from './components/WorkHeader.vue';
 import WorkIndex from './components/WorkIndex.vue';
@@ -44,6 +45,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component('HomeAuthor', HomeAuthor);
+    app.component('HomeSeal', HomeSeal);
     app.component('WorkIndex', WorkIndex);
   },
 };
