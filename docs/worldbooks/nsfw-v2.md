@@ -1,14 +1,32 @@
-# V2 子宫向 NSFW 特化世界书
+---
+title: 子宫向 NSFW 特化（GVU/非 GVU 版）
+kind: 世界书
+version: V2
+nsfw: true
+featured: 4
+description: 聚焦子宫向 / 开宫向特化：实时尺寸反差、开宫交互与宫位几何、子宫特质盲盒、配套美化状态栏与日常保养。
+---
 
-- **版本**：`V2`
-- **GVU ID：**：`nsfw_body`
-- **包文件**：`NSFW_v2-GVU包.json`（内含世界书 + 4 条配套正则：状态栏 / 隐藏更新块 / 推演不进提示词）
-- **前置依赖**：酒馆助手 + [GVU 插件](/plugins/gvu)
-- **内容警告**：子宫向 / 开宫向（V2 已精简聚焦子宫特化 + 日常保养与装扮）
-- **推荐模型**：`4a / 4c / 4n`
-- **获取方式**：Discord 帖子内回复密码 `/支持娅娅涩涩` 自动获取
-- **授权声明**：禁止外传 · 可二改自用 · 禁止商用
-- **相关链接**：[Discord 发布帖](https://discord.com/channels/1134557553011998840/1568152719619919963) ｜ [订阅链接](https://discord.com/channels/1134557553011998840/1568152719619919963/1568177161997914152)
+# 子宫向 NSFW 特化（GVU/非 GVU 版）
+
+<WorkMeta
+  :meta="[
+    { label: 'GVU ID', value: 'nsfw_body', code: true },
+    { label: '推荐模型', value: '4a / 4c / 4n', code: true },
+    { label: '前置依赖', value: '酒馆助手 + GVU 插件', href: '/plugins/gvu' },
+    { label: '包文件', value: 'NSFW_v2-GVU包.json（内含世界书 + 4 条配套正则：状态栏 / 隐藏更新块 / 推演不进提示词）', full: true },
+    { label: '内容警告', value: '子宫向 / 开宫向（V2 已精简聚焦子宫特化 + 日常保养与装扮）', full: true },
+    { label: '获取方式', value: '在 Discord 帖子内回复密码自动获取', full: true },
+    { label: '授权声明', value: '禁止外传 · 可二改自用 · 禁止商用', full: true }
+  ]"
+  :copy-items="[
+    { label: '获取密码', value: '/支持娅娅涩涩' }
+  ]"
+  :actions="[
+    { label: 'Discord 发布帖', href: 'https://discord.com/channels/1134557553011998840/1568152719619919963', primary: true },
+    { label: '订阅链接', href: 'https://discord.com/channels/1134557553011998840/1568152719619919963/1568177161997914152' }
+  ]"
+/>
 
 ## 核心特色
 
@@ -34,4 +52,4 @@
 
 - **推荐预设**：[浪潮 NSFW 特化](https://discord.com/channels/1134557553011998840/1566739117713268746) ｜ [邪恶羊角恶魔 DLC](https://discord.com/channels/1134557553011998840/1472979520700158055)
 - **推荐世界书**：[孕期监测](https://discord.com/channels/1134557553011998840/1491698899851808838) ｜ [部位名器](https://discord.com/channels/1134557553011998840/1464519114759606292)
-- **其他作品**：[ST-YaKit-chat（记实）](/plugins/st-yakit-chat) ｜ [属性标签系统（GVU）](/worldbooks/att-label-system) ｜ [属性标签系统（黄文改）](/characters/att-label-card) ｜ [他还只是个孩子（黄文改）](/characters/just-a-child)
+- **其他作品**：[ST-YaKit-chat（纪实）](/plugins/st-yakit-chat) ｜ [属性标签系统（GVU）](/worldbooks/att-label-system) ｜ [属性标签系统（黄文改）](/characters/att-label-card) ｜ [他还只是个孩子（黄文改）](/characters/just-a-child)

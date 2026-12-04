@@ -1,102 +1,79 @@
 <script setup>
+// 作品页信息框: 标签行取自本页 frontmatter, 另含信息表, 一键复制指令和外部链接按钮
 import { ref } from 'vue';
-import { withBase } from 'vitepress';
+import { useData, withBase } from 'vitepress';
+import WorkLabels from './WorkLabels.vue';
 
 defineProps({
-  badges: {
-    type: Array,
-    default: () => [],
-  },
-  meta: {
-    type: Array,
-    default: () => [],
-  },
-  copyItems: {
-    type: Array,
-    default: () => [],
-  },
-  actions: {
-    type: Array,
-    default: () => [],
-  },
+  meta: { type: Array, default: () => [] },
+  copyItems: { type: Array, default: () => [] },
+  actions: { type: Array, default: () => [] },
 });
 
-const copiedKey = ref('');
+const COPY_FEEDBACK_MS = 1800;
 
-function resolveHref(link) {
-  if (!link) return '#';
-  if (/^https?:\/\//.test(link)) return link;
-  return withBase(link);
-}
+const { frontmatter } = useData();
+const copyState = ref({ key: '', ok: true });
+let resetTimer;
 
 async function copyText(key, value) {
+  clearTimeout(resetTimer);
   try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(value);
-      copiedKey.value = key;
-      setTimeout(() => {
-        if (copiedKey.value === key) copiedKey.value = '';
-      }, 1800);
-    }
+    await navigator.clipboard.writeText(value);
+    copyState.value = { key, ok: true };
   } catch {
-    copiedKey.value = '';
+    // 剪贴板不可用或被拒绝时提示失败, 指令文字仍显示在按钮上, 可手动选中复制
+    copyState.value = { key, ok: false };
   }
+  resetTimer = setTimeout(() => {
+    copyState.value = { key: '', ok: true };
+  }, COPY_FEEDBACK_MS);
+}
+
+function copyStateText(key) {
+  if (copyState.value.key !== key) return '复制';
+  return copyState.value.ok ? '已复制' : '复制失败';
 }
 </script>
 
 <template>
-  <section class="yt-meta-card">
-    <div v-if="badges.length" class="yt-meta-badges">
-      <span
-        v-for="badge in badges"
-        :key="badge.text || badge"
-        class="yt-meta-badge"
-        :class="`yt-meta-badge--${badge.type || 'default'}`"
-      >
-        {{ badge.text || badge }}
-      </span>
-    </div>
+  <section class="yt-meta">
+    <WorkLabels v-if="frontmatter.kind" :work="frontmatter" />
 
     <dl v-if="meta.length" class="yt-meta-grid">
       <div v-for="row in meta" :key="row.label" class="yt-meta-row" :class="{ 'yt-meta-row--full': row.full }">
         <dt class="yt-meta-label">{{ row.label }}</dt>
         <dd class="yt-meta-value">
-          <template v-if="row.href">
-            <a :href="resolveHref(row.href)" class="yt-meta-link">{{ row.value }}</a>
-          </template>
-          <template v-else-if="row.code">
-            <code>{{ row.value }}</code>
-          </template>
-          <template v-else>
-            {{ row.value }}
-          </template>
+          <a v-if="row.href" :href="withBase(row.href)">{{ row.value }}</a>
+          <code v-else-if="row.code">{{ row.value }}</code>
+          <template v-else>{{ row.value }}</template>
         </dd>
       </div>
     </dl>
 
-    <div v-if="copyItems.length" class="yt-copy-bar">
-      <span class="yt-copy-title">快捷复制</span>
-      <div class="yt-copy-list">
-        <button
-          v-for="item in copyItems"
-          :key="item.label"
-          type="button"
-          class="yt-copy-btn"
-          :class="{ 'is-copied': copiedKey === item.label }"
-          @click="copyText(item.label, item.value)"
-        >
-          <span class="yt-copy-btn-label">{{ item.label }}</span>
-          <code class="yt-copy-btn-code">{{ item.value }}</code>
-          <span class="yt-copy-btn-state">{{ copiedKey === item.label ? '已复制 ✓' : '复制' }}</span>
-        </button>
-      </div>
+    <div v-if="copyItems.length" class="yt-copy-list">
+      <button
+        v-for="item in copyItems"
+        :key="item.label"
+        type="button"
+        class="yt-copy-btn"
+        :class="{
+          'is-copied': copyState.key === item.label && copyState.ok,
+          'is-failed': copyState.key === item.label && !copyState.ok,
+        }"
+        @click="copyText(item.label, item.value)"
+      >
+        <span class="yt-copy-btn-label">{{ item.label }}</span>
+        <code class="yt-copy-btn-code">{{ item.value }}</code>
+        <span class="yt-copy-btn-state" aria-live="polite">{{ copyStateText(item.label) }}</span>
+      </button>
     </div>
 
     <div v-if="actions.length" class="yt-meta-actions">
       <a
         v-for="act in actions"
         :key="act.label"
-        :href="resolveHref(act.href)"
+        :href="withBase(act.href)"
         class="yt-action-btn"
         :class="{ 'yt-action-btn--primary': act.primary }"
       >
@@ -107,64 +84,26 @@ async function copyText(key, value) {
 </template>
 
 <style scoped>
-.yt-meta-card {
-  margin: 18px 0 26px;
-  padding: 20px 22px;
-  border-radius: 16px;
-  border: 1px solid var(--yt-border);
-  background: var(--yt-surface-soft);
-  box-shadow: var(--yt-shadow-sm);
-}
-
-.yt-meta-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.yt-meta-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
-}
-
-.yt-meta-badge--brand {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-}
-
-.yt-meta-badge--accent {
-  background: rgba(124, 58, 237, 0.12);
-  color: var(--yt-accent-2);
-}
-
-.yt-meta-badge--warn {
-  background: rgba(234, 88, 12, 0.12);
-  color: #ea580c;
-}
-
-.dark .yt-meta-badge--warn {
-  color: #fb923c;
+.yt-meta {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
 }
 
 .yt-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 20px;
+  gap: 8px 20px;
   margin: 0;
 }
 
 .yt-meta-row {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin: 0;
+  gap: 12px;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -175,8 +114,7 @@ async function copyText(key, value) {
 
 .yt-meta-label {
   flex-shrink: 0;
-  min-width: 72px;
-  font-weight: 600;
+  min-width: 64px;
   color: var(--vp-c-text-2);
 }
 
@@ -184,32 +122,6 @@ async function copyText(key, value) {
   margin: 0;
   color: var(--vp-c-text-1);
   word-break: break-word;
-}
-
-.yt-meta-link {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.yt-meta-link:hover {
-  text-decoration: underline;
-}
-
-.yt-copy-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--yt-border);
-}
-
-.yt-copy-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
 }
 
 .yt-copy-list {
@@ -221,100 +133,90 @@ async function copyText(key, value) {
 .yt-copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--yt-border);
-  background: var(--yt-surface);
-  color: var(--vp-c-text-1);
-  font-size: 12.5px;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.2s ease;
 }
 
 .yt-copy-btn:hover {
   border-color: var(--vp-c-brand-1);
 }
 
-.yt-copy-btn.is-copied {
-  border-color: #16a34a;
-  color: #16a34a;
-}
-
-.dark .yt-copy-btn.is-copied {
-  border-color: #4ade80;
-  color: #4ade80;
-}
-
-.yt-copy-btn-label {
-  color: var(--vp-c-text-2);
-}
-
 .yt-copy-btn-code {
   font-family: var(--vp-font-family-mono);
   font-size: 12px;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
 }
 
+/* 固定宽度, 文字切换时按钮不跳动 */
 .yt-copy-btn-state {
+  min-width: 4em;
   font-weight: 600;
   color: var(--vp-c-brand-1);
 }
 
+.yt-copy-btn.is-copied {
+  border-color: var(--vp-c-success-1);
+}
+
 .yt-copy-btn.is-copied .yt-copy-btn-state {
-  color: inherit;
+  color: var(--vp-c-success-1);
+}
+
+.yt-copy-btn.is-failed {
+  border-color: var(--vp-c-danger-1);
+}
+
+.yt-copy-btn.is-failed .yt-copy-btn-state {
+  color: var(--vp-c-danger-1);
 }
 
 .yt-meta-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--yt-border);
+  gap: 8px;
 }
 
 .yt-action-btn {
   display: inline-flex;
   align-items: center;
-  padding: 7px 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
-  border: 1px solid var(--yt-border);
-  background: var(--yt-surface);
-  color: var(--vp-c-text-1) !important;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
   font-size: 13px;
   font-weight: 600;
-  text-decoration: none !important;
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .yt-action-btn:hover {
-  transform: translateY(-1px);
   border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1) !important;
+  color: var(--vp-c-brand-1);
 }
 
 .yt-action-btn--primary {
-  background: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
-  color: #ffffff !important;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
 }
 
 .yt-action-btn--primary:hover {
-  background: var(--vp-c-brand-2);
   border-color: var(--vp-c-brand-2);
-  color: #ffffff !important;
+  background: var(--vp-c-brand-2);
+  color: var(--vp-c-white);
 }
 
 @media (max-width: 640px) {
   .yt-meta-grid {
     grid-template-columns: 1fr;
-  }
-
-  .yt-meta-card {
-    padding: 16px;
   }
 }
 </style>

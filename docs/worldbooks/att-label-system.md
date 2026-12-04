@@ -1,11 +1,24 @@
-# 属性标签系统 · 通用 GVU 外挂世界书
+---
+title: 属性标签系统（GVU）
+kind: 世界书
+version: V4.2
+featured: 3
+description: 从角色卡精简移植的通用 GVU 外挂版，剔除世界观限定，可一键挂载到任意角色卡与世界观。
+---
 
-- **版本**：`V4.2`
-- **GVU ID**：`att_label_system`
-- **包文件**：`属性标签系统-GVU-V4.2.json`（内含 9 条世界书条目 + 3 条配套正则）
-- **前置依赖**：酒馆助手 + [GVU 插件](/plugins/gvu)
-- **Discord 发布帖**：<https://discord.com/channels/1134557553011998840/1578363032168570932>
-- **授权声明**：禁止外传 · 可二改自用 · 禁止商用
+# 属性标签系统（GVU）
+
+<WorkMeta
+  :meta="[
+    { label: 'GVU ID', value: 'att_label_system', code: true },
+    { label: '前置依赖', value: '酒馆助手 + GVU 插件', href: '/plugins/gvu' },
+    { label: '包文件', value: '属性标签系统-GVU-V4.2.json（内含 9 条世界书条目 + 3 条配套正则）', full: true },
+    { label: '授权声明', value: '禁止外传 · 可二改自用 · 禁止商用', full: true }
+  ]"
+  :actions="[
+    { label: 'Discord 发布帖', href: 'https://discord.com/channels/1134557553011998840/1578363032168570932', primary: true }
+  ]"
+/>
 
 ## 简介
 

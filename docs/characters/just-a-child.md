@@ -1,11 +1,15 @@
+---
+title: 他还只是个孩子（黄文改）
+kind: 纯文字卡
+version: V1
+tags: [常识篡改]
+featured: 2
+description: 常识篡改黄文改角色卡：进入常识被篡改的家庭，总被以「你还是个孩子」为借口原谅。
+---
+
 # 他还只是个孩子（黄文改）
 
 <WorkMeta
-  :badges="[
-    { text: '纯文字卡', type: 'brand' },
-    { text: 'v1', type: 'accent' },
-    { text: '常识篡改', type: 'default' }
-  ]"
   :meta="[
     { label: '作者', value: 'yafaya' },
     { label: '测试环境', value: '模型 gemini 4a ｜ 预设 浪潮' },
@@ -32,5 +36,5 @@
 ## 其他作品
 
 - **世界书**：[子宫向 NSFW 特化（GVU/非 GVU 版）](/worldbooks/nsfw-v2)
-- **插件**：[ST-YaKit-chat（记实）](/plugins/st-yakit-chat)
+- **插件**：[ST-YaKit-chat（纪实）](/plugins/st-yakit-chat)
 - **角色卡**：[属性标签系统（黄文改）](/characters/att-label-card)

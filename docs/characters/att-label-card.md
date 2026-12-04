@@ -1,13 +1,30 @@
-# 属性标签系统（角色卡）
+---
+title: 属性标签系统（黄文改）
+kind: MVU 卡
+version: V4.2
+featured: 1
+description: 2026 现代都市沙盒角色卡：五层属性标签、多分支场所树、贴身与隐私物品扫描、微信/论坛演出与随机捏人引擎。
+---
 
-- **作者**：yafaya
-- **类型**：MVU 卡
-- **最新版本**：`v4.2`
-- **测试环境**：模型 `gemini 4a` ｜ 预设 `浪潮`
-- **授权说明**：允许二创（需标明作者） · 仅限社区内二传 · 禁止商业化
-- **获取方式**：Discord 帖子内使用 `/下载`，密码 `/支持娅娅`
-- **相关链接**：[Discord 发布帖](https://discord.com/channels/1380075940285124724/1574282738633023558) ｜ [更新公告](https://discord.com/channels/1380075940285124724/1574282738633023558/1577643151324086328) ｜ [订阅链接](https://discord.com/channels/1380075940285124724/1574282738633023558/1574283122630074448)
-- **通用外挂版**：如果只想把属性标签能力挂到其他角色卡上，请看 [属性标签系统 V4.2（GVU 外挂）](/worldbooks/att-label-system)
+# 属性标签系统（黄文改）
+
+<WorkMeta
+  :meta="[
+    { label: '作者', value: 'yafaya' },
+    { label: '测试环境', value: '模型 gemini 4a ｜ 预设 浪潮' },
+    { label: '授权说明', value: '允许二创（需标明作者） · 仅限社区内二传 · 禁止商业化', full: true },
+    { label: '通用外挂版', value: '只想把属性标签能力挂到其他角色卡上，请看属性标签系统（GVU）', href: '/worldbooks/att-label-system', full: true }
+  ]"
+  :copy-items="[
+    { label: '下载指令', value: '/下载' },
+    { label: '获取密码', value: '/支持娅娅' }
+  ]"
+  :actions="[
+    { label: 'Discord 发布帖', href: 'https://discord.com/channels/1380075940285124724/1574282738633023558', primary: true },
+    { label: '更新公告', href: 'https://discord.com/channels/1380075940285124724/1574282738633023558/1577643151324086328' },
+    { label: '订阅链接', href: 'https://discord.com/channels/1380075940285124724/1574282738633023558/1574283122630074448' }
+  ]"
+/>
 
 ## 作品简介
 

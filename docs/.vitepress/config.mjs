@@ -1,11 +1,55 @@
+// 站点配置: 导航和侧边栏由各作品页的 frontmatter 自动生成
+import { readdirSync, readFileSync } from 'node:fs';
+import matter from 'gray-matter';
 import { defineConfig } from 'vitepress';
 
+const BASE = '/tavern/';
+const DOCS_DIR = new URL('../', import.meta.url);
+
+// 顺序即导航栏与侧边栏的顺序
+const CATEGORIES = [
+  { dir: 'plugins', text: '插件' },
+  { dir: 'worldbooks', text: '世界书' },
+  { dir: 'characters', text: '角色卡' },
+];
+
+// 读出一个分类目录下所有作品页的 frontmatter, 按文件名排序
+// shortcut: 侧边栏在启动时生成, 开发中改了作品标题或新增作品需重启 dev 才会更新侧边栏
+function readWorks(dir) {
+  return readdirSync(new URL(`${dir}/`, DOCS_DIR))
+    .filter((file) => file.endsWith('.md') && file !== 'index.md')
+    .sort()
+    .map((file) => ({
+      ...matter(readFileSync(new URL(`${dir}/${file}`, DOCS_DIR), 'utf8')).data,
+      link: `/${dir}/${file.replace(/\.md$/, '')}`,
+    }));
+}
+
+// 分类下有多种类型时按类型分组, 只有一种时平铺
+function sidebarItems(works) {
+  const toItem = (work) => ({ text: work.title, link: work.link });
+  const kinds = [...new Set(works.map((work) => work.kind))];
+  if (kinds.length < 2) return works.map(toItem);
+  return kinds.map((kind) => ({
+    text: kind,
+    items: works.filter((work) => work.kind === kind).map(toItem),
+  }));
+}
+
 export default defineConfig({
-  base: '/tavern/',
+  base: BASE,
   lang: 'zh-CN',
   title: 'Yafaya Tavern',
-  description: 'SillyTavern 插件、GVU 世界书与角色卡作品展示站',
+  description: 'SillyTavern 插件、世界书与角色卡作品集',
   lastUpdated: true,
+
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }]],
+
+  // 链接分享到 Discord 等平台时显示标题和简介
+  transformHead: ({ title, description }) => [
+    ['meta', { property: 'og:title', content: title }],
+    ['meta', { property: 'og:description', content: description }],
+  ],
 
   markdown: {
     externalLinks: { target: '_self' },
@@ -13,58 +57,12 @@ export default defineConfig({
 
   themeConfig: {
     siteTitle: 'Yafaya Tavern',
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '插件', link: '/plugins/' },
-      { text: '世界书', link: '/worldbooks/' },
-      { text: '角色卡', link: '/characters/' },
-    ],
-    sidebar: [
-      {
-        text: '插件',
-        collapsed: false,
-        items: [
-          { text: '插件总览', link: '/plugins/' },
-          { text: 'GlobalVarUpdate（GVU）', link: '/plugins/gvu' },
-          { text: 'ST-YaKit-chat（记实）', link: '/plugins/st-yakit-chat' },
-        ],
-      },
-      {
-        text: '世界书',
-        collapsed: false,
-        items: [
-          { text: '世界书总览', link: '/worldbooks/' },
-          { text: '属性标签系统（GVU）', link: '/worldbooks/att-label-system' },
-          { text: '子宫向 NSFW 特化（GVU/非 GVU 版）', link: '/worldbooks/nsfw-v2' },
-        ],
-      },
-      {
-        text: '角色卡',
-        collapsed: false,
-        items: [
-          { text: '角色卡总览', link: '/characters/' },
-          {
-            text: 'MVU 卡',
-            collapsed: false,
-            items: [
-              { text: '属性标签系统（黄文改）', link: '/characters/att-label-card' },
-            ],
-          },
-          {
-            text: '纯文字卡',
-            collapsed: false,
-            items: [
-              { text: '他还只是个孩子（黄文改）', link: '/characters/just-a-child' },
-            ],
-          },
-        ],
-      },
-      {
-        text: '维护指南',
-        collapsed: true,
-        items: [{ text: '新增作品模板', link: '/template' }],
-      },
-    ],
+    nav: CATEGORIES.map(({ dir, text }) => ({ text, link: `/${dir}/` })),
+    sidebar: CATEGORIES.map(({ dir, text }) => ({
+      text,
+      link: `/${dir}/`,
+      items: sidebarItems(readWorks(dir)),
+    })),
     search: {
       provider: 'local',
       options: {
