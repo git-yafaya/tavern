@@ -1,6 +1,6 @@
 ---
 title: GlobalVarUpdate（GVU）
-kind: 插件
+kind: 脚本
 version: V0.3.0
 tags: [开发版]
 description: 让全局世界书拥有独立的楼层变量，与角色卡自带的 MVU 互不干扰。

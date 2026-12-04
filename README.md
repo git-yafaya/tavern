@@ -2,7 +2,7 @@
 
 中文 | [English](README_en.md)
 
-yafaya 的 SillyTavern 作品集，收录插件、世界书和角色卡的简介与特点。下载与更新请前往各作品的 Discord 发布帖。
+yafaya 的 SillyTavern 作品集，收录脚本、插件、世界书和角色卡的简介与特点。下载与更新请前往各作品的 Discord 发布帖。
 
 网站：https://git-yafaya.github.io/tavern/
 

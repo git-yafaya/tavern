@@ -1,8 +1,8 @@
 // 作品数据模型: 分类定义, 字段校验, 以及由 requires/related 推出的双向关系
 
-// 顺序即侧边栏与首页分组的顺序; dir 是 docs 下的目录名
+// 顺序即侧边栏与首页分组的顺序; dir 是 docs 下的目录名, 也是网址的一部分, 改名会让已分享的链接失效
 export const CATEGORIES = [
-  { dir: 'plugins', text: '插件' },
+  { dir: 'plugins', text: '脚本与插件' },
   { dir: 'worldbooks', text: '世界书' },
   { dir: 'characters', text: '角色卡' },
 ];

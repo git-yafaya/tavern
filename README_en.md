@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-A portfolio of yafaya's SillyTavern work: overviews and features of plugins, worldbooks and character cards. Downloads and updates are on each work's Discord release thread. The site itself is in Chinese.
+A portfolio of yafaya's SillyTavern work: overviews and features of scripts, extensions, worldbooks and character cards. Downloads and updates are on each work's Discord release thread. The site itself is in Chinese.
 
 Site: https://git-yafaya.github.io/tavern/
 

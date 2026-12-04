@@ -43,7 +43,7 @@ export default defineConfig({
   base: BASE,
   lang: 'zh-CN',
   title: 'Yafaya Tavern',
-  description: 'SillyTavern 插件、世界书与角色卡作品集',
+  description: 'SillyTavern 脚本、插件、世界书与角色卡作品集',
 
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}favicon.png` }],
