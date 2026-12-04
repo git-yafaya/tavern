@@ -1,6 +1,7 @@
-// 主题入口: 在默认主题的作品页上下插入页头和相关作品, 注册首页目录组件
+// 主题入口: 在默认主题的作品页上下插入页头和相关作品, 注册首页的作者名片和作品目录组件
 import { h } from 'vue';
 import DefaultTheme from 'vitepress/theme-without-fonts';
+import HomeAuthor from './components/HomeAuthor.vue';
 import WorkHeader from './components/WorkHeader.vue';
 import WorkIndex from './components/WorkIndex.vue';
 import WorkRelations from './components/WorkRelations.vue';
@@ -17,6 +18,7 @@ export default {
       'doc-after': () => h(WorkRelations),
     }),
   enhanceApp({ app }) {
+    app.component('HomeAuthor', HomeAuthor);
     app.component('WorkIndex', WorkIndex);
   },
 };

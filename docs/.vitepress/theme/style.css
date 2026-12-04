@@ -102,7 +102,7 @@ body {
   padding-top: 56px;
 }
 
-/* 首屏: 放大的行书站名, 右侧一枚白字朱印 */
+/* 首屏: 放大的行书站名, 右侧一枚竖排两字的白字朱印 */
 .VPHome .vp-doc h1 {
   display: flex;
   align-items: center;
@@ -113,25 +113,16 @@ body {
 
 /* 印章只是装饰, 用 / '' 让读屏软件跳过; 微微倾斜, 像手盖上去的 */
 .VPHome .vp-doc h1::after {
-  content: '娅' / '';
-  display: grid;
+  content: '娅娅' / '';
   flex: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
+  padding: 5px 4px;
+  border-radius: 5px;
   background: var(--yt-seal-bg);
   color: #fff;
-  font-size: 34px;
+  font-size: 22px;
   line-height: 1;
+  writing-mode: vertical-rl;
   transform: rotate(-4deg);
-}
-
-.VPHome .vp-doc h1 + p {
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--vp-c-text-2);
 }
 
 @media (min-width: 768px) {
@@ -145,9 +136,9 @@ body {
   }
 
   .VPHome .vp-doc h1::after {
-    width: 64px;
-    height: 64px;
-    font-size: 46px;
+    padding: 7px 6px;
+    border-radius: 6px;
+    font-size: 30px;
   }
 }
 
