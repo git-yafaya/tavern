@@ -1,0 +1,134 @@
+/* 配色主题: 默认的胭脂写在 :root 和 .dark, 其余按 html 的 data-theme 切换, 每套都分浅色和深色 */
+/* 新增主题: 加浅色和深色两组变量, 再在 themes.mjs 的清单里加一行.
+   浅色组的选择器优先级高于 .dark, 深色组漏设的变量会沿用浅色的值, 所以两组要设同样的变量 (npm test 会检查) */
+
+/* 胭脂 */
+:root {
+  --vp-c-brand-1: #c81e5d;
+  --vp-c-brand-2: #e12d70;
+  --vp-c-brand-3: #b01750;
+  --vp-c-brand-soft: rgba(200, 30, 93, 0.1);
+
+  /* 首页印章和标题的点缀 */
+  --yt-seal-bg: var(--vp-c-brand-1);
+  --yt-seal-fg: #fff;
+  --yt-seal-shadow: none;
+  --yt-title-shadow: none;
+}
+
+/* 深色下品牌色偏浅, 白字压不住, 印章改用深一档 */
+.dark {
+  --vp-c-brand-1: #fb6f9c;
+  --vp-c-brand-2: #ff8ab0;
+  --vp-c-brand-3: #e12d70;
+  --vp-c-brand-soft: rgba(251, 111, 156, 0.14);
+  --yt-seal-bg: var(--vp-c-brand-3);
+}
+
+/* 中国水墨: 宣纸底, 朱砂点缀 */
+html[data-theme='ink'] {
+  --vp-c-bg: #f7f5ef;
+  --vp-c-bg-alt: #efece4;
+  --vp-c-bg-soft: #eeebe3;
+  --vp-c-bg-elv: #fbfaf6;
+  --vp-c-brand-1: #a8342a;
+  --vp-c-brand-2: #c0473b;
+  --vp-c-brand-3: #8c2a22;
+  --vp-c-brand-soft: rgba(168, 52, 42, 0.1);
+  --yt-seal-bg: #b8312a;
+}
+
+html.dark[data-theme='ink'] {
+  --vp-c-bg: #161615;
+  --vp-c-bg-alt: #121211;
+  --vp-c-bg-soft: #1f1f1d;
+  --vp-c-bg-elv: #1f1f1d;
+  --vp-c-brand-1: #e8806f;
+  --vp-c-brand-2: #f0978a;
+  --vp-c-brand-3: #c4584a;
+  --vp-c-brand-soft: rgba(232, 128, 111, 0.14);
+  --yt-seal-bg: #a8342a;
+}
+
+/* 夏日柠檬: 浅柠檬底, 叶绿主色, 柠檬黄印章 */
+html[data-theme='lemon'] {
+  --vp-c-bg: #fffdf2;
+  --vp-c-bg-alt: #fbf8e6;
+  --vp-c-bg-soft: #faf5d8;
+  --vp-c-bg-elv: #fffef8;
+  --vp-c-brand-1: #4f7a00;
+  --vp-c-brand-2: #5f8f00;
+  --vp-c-brand-3: #416600;
+  --vp-c-brand-soft: rgba(79, 122, 0, 0.1);
+  --yt-seal-bg: #f5d425;
+  --yt-seal-fg: #3d3200;
+}
+
+html.dark[data-theme='lemon'] {
+  --vp-c-bg: #1a1a14;
+  --vp-c-bg-alt: #151510;
+  --vp-c-bg-soft: #23231b;
+  --vp-c-bg-elv: #23231b;
+  --vp-c-brand-1: #f0d73a;
+  --vp-c-brand-2: #f5e36b;
+  --vp-c-brand-3: #c9b014;
+  --vp-c-brand-soft: rgba(240, 215, 58, 0.14);
+  --yt-seal-bg: #f0d73a;
+  --yt-seal-fg: #2a2400;
+}
+
+/* 赛博朋克: 霓虹品红主色, 发光的青色印章; 标题浅色下带错位色边, 深色下带霓虹光 */
+html[data-theme='cyber'] {
+  --vp-c-bg: #f7f5fc;
+  --vp-c-bg-alt: #efebf8;
+  --vp-c-bg-soft: #eeeaf8;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-brand-1: #b8007a;
+  --vp-c-brand-2: #d4108f;
+  --vp-c-brand-3: #940063;
+  --vp-c-brand-soft: rgba(184, 0, 122, 0.1);
+  --yt-seal-bg: #14121f;
+  --yt-seal-fg: #00e5ff;
+  --yt-seal-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  --yt-title-shadow: 2px 2px 0 rgba(0, 229, 255, 0.55);
+}
+
+html.dark[data-theme='cyber'] {
+  --vp-c-bg: #0c0b14;
+  --vp-c-bg-alt: #08070f;
+  --vp-c-bg-soft: #161424;
+  --vp-c-bg-elv: #161424;
+  --vp-c-brand-1: #ff4fd8;
+  --vp-c-brand-2: #ff7be2;
+  --vp-c-brand-3: #d61aa8;
+  --vp-c-brand-soft: rgba(255, 79, 216, 0.14);
+  --yt-seal-bg: #00e5ff;
+  --yt-seal-fg: #0c0b14;
+  --yt-seal-shadow: 0 0 16px rgba(0, 229, 255, 0.6);
+  --yt-title-shadow: 0 0 14px rgba(255, 79, 216, 0.55);
+}
+
+/* 海盐青衫: 海盐白底, 青蓝主色 */
+html[data-theme='seasalt'] {
+  --vp-c-bg: #f6fafa;
+  --vp-c-bg-alt: #edf4f5;
+  --vp-c-bg-soft: #e9f2f3;
+  --vp-c-bg-elv: #fbfdfd;
+  --vp-c-brand-1: #2a6b80;
+  --vp-c-brand-2: #357f97;
+  --vp-c-brand-3: #1f5566;
+  --vp-c-brand-soft: rgba(42, 107, 128, 0.1);
+  --yt-seal-bg: #2a6b80;
+}
+
+html.dark[data-theme='seasalt'] {
+  --vp-c-bg: #10171a;
+  --vp-c-bg-alt: #0c1214;
+  --vp-c-bg-soft: #172125;
+  --vp-c-bg-elv: #172125;
+  --vp-c-brand-1: #7cc4d6;
+  --vp-c-brand-2: #9cd4e2;
+  --vp-c-brand-3: #4a9bb0;
+  --vp-c-brand-soft: rgba(124, 196, 214, 0.14);
+  --yt-seal-bg: #2a6b80;
+}

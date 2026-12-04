@@ -85,6 +85,7 @@ function platformOf(href) {
   font-weight: 400;
   line-height: 44px;
   color: var(--vp-c-text-1);
+  text-shadow: var(--yt-title-shadow);
 }
 
 .yt-header-lede {

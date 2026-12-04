@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import matter from 'gray-matter';
 import { defineConfig } from 'vitepress';
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from './themes.mjs';
 import { CATEGORIES } from './works.mjs';
 
 const BASE = '/tavern/';
@@ -44,7 +45,15 @@ export default defineConfig({
   title: 'Yafaya Tavern',
   description: 'SillyTavern 插件、世界书与角色卡作品集',
 
-  head: [['link', { rel: 'icon', type: 'image/png', href: `${BASE}favicon.png` }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/png', href: `${BASE}favicon.png` }],
+    // 页面渲染前先套上上次选的配色, 免得刷新时先闪一下默认配色
+    [
+      'script',
+      {},
+      `document.documentElement.dataset.theme = localStorage.getItem('${THEME_STORAGE_KEY}') || '${DEFAULT_THEME}';`,
+    ],
+  ],
 
   // 链接分享到 Discord 等平台时显示标题和简介; 成人向作品改用中性说明, 不在预览里直接展示内容
   transformHead: ({ pageData, title, description }) => [

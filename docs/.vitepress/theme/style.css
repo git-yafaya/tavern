@@ -1,12 +1,6 @@
-/* Yafaya Tavern 主题: 品牌色, 版式, 焦点与选中样式 */
+/* Yafaya Tavern 主题: 字体, 版式, 焦点与选中样式; 配色在 themes.css */
 
-/* 品牌色只用于主按钮, 链接和选中状态 */
 :root {
-  --vp-c-brand-1: #c81e5d;
-  --vp-c-brand-2: #e12d70;
-  --vp-c-brand-3: #b01750;
-  --vp-c-brand-soft: rgba(200, 30, 93, 0.1);
-
   --vp-code-color: var(--vp-c-text-1);
   --vp-sidebar-bg-color: var(--vp-c-bg);
 
@@ -32,33 +26,19 @@ body {
   font-size: 22px;
 }
 
-.dark {
-  --vp-c-brand-1: #fb6f9c;
-  --vp-c-brand-2: #ff8ab0;
-  --vp-c-brand-3: #e12d70;
-  --vp-c-brand-soft: rgba(251, 111, 156, 0.14);
-}
-
-/* 印章底色: 深色主题里品牌色偏浅, 白字压不住, 改用深一档 */
-:root {
-  --yt-seal-bg: var(--vp-c-brand-1);
-}
-
-.dark {
-  --yt-seal-bg: var(--vp-c-brand-3);
-}
-
 @media (min-width: 960px) {
   .VPSidebar {
     border-right: 1px solid var(--vp-c-divider);
   }
 }
 
-/* 顶栏没有导航菜单, 空间够用: 主题切换和 GitHub 链接在各种宽度下都直接显示, 不收进 ··· 或汉堡菜单 */
+/* 顶栏没有导航菜单, 空间够用: 主题切换和 GitHub 链接在各种宽度下都直接显示, 不收进 ··· 或汉堡菜单;
+   配色按钮从插槽插在它们后面, 用 order 把这两个挪到配色按钮右边 */
 .VPNavBar .content-body .appearance,
 .VPNavBar .content-body .social-links {
   display: flex;
   align-items: center;
+  order: 1;
 }
 
 .VPNavBar .content-body .social-links {
@@ -109,6 +89,7 @@ body {
   gap: 16px;
   font-size: 44px;
   line-height: 1.2;
+  text-shadow: var(--yt-title-shadow);
 }
 
 /* 印章只是装饰, 用 / '' 让读屏软件跳过; 微微倾斜, 像手盖上去的 */
@@ -118,7 +99,9 @@ body {
   padding: 5px 4px;
   border-radius: 5px;
   background: var(--yt-seal-bg);
-  color: #fff;
+  color: var(--yt-seal-fg);
+  box-shadow: var(--yt-seal-shadow);
+  text-shadow: none;
   font-size: 22px;
   line-height: 1;
   writing-mode: vertical-rl;
