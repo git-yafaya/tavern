@@ -71,6 +71,18 @@ const { frontmatter } = useData();
   color: var(--vp-c-text-2);
 }
 
+/* 欢迎语下的小标题和条目列表 (如使用约定), 与欢迎语同色, 间距收紧 */
+.yt-author-body :slotted(ul) {
+  margin: 0;
+  padding-left: 1.25em;
+  line-height: 1.8;
+  color: var(--vp-c-text-2);
+}
+
+.yt-author-body :slotted(li) {
+  margin-top: 0;
+}
+
 @media (min-width: 768px) {
   .yt-author-avatar {
     width: 72px;
