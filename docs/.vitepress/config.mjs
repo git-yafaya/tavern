@@ -34,13 +34,7 @@ function sidebarItems(works) {
 function renderForSearch(src, env, md) {
   const { data, content } = matter(src);
   if (!data.kind) return md.render(src, env);
-  const summary = [
-    data.description,
-    data.model,
-    data.warning,
-    data.license,
-    ...(data.commands || []).map((command) => `${command.label} ${command.value}`),
-  ].filter(Boolean);
+  const summary = [data.description, data.model, data.warning, data.license].filter(Boolean);
   return md.render([`# ${data.title}`, ...summary, content].join('\n\n'), env);
 }
 
