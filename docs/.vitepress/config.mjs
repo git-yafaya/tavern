@@ -44,7 +44,7 @@ export default defineConfig({
   title: 'Yafaya Tavern',
   description: 'SillyTavern 插件、世界书与角色卡作品集',
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }]],
+  head: [['link', { rel: 'icon', type: 'image/png', href: `${BASE}favicon.png` }]],
 
   // 链接分享到 Discord 等平台时显示标题和简介; 成人向作品改用中性说明, 不在预览里直接展示内容
   transformHead: ({ pageData, title, description }) => [
@@ -72,9 +72,19 @@ export default defineConfig({
         translations: {
           button: { buttonText: '搜索作品', buttonAriaLabel: '搜索作品' },
           modal: {
+            displayDetails: '显示详细列表',
             noResultsText: '没有找到相关内容',
             resetButtonTitle: '清空搜索',
-            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' },
+            backButtonTitle: '关闭搜索',
+            footer: {
+              selectText: '选择',
+              selectKeyAriaLabel: '回车键',
+              navigateText: '切换',
+              navigateUpKeyAriaLabel: '上方向键',
+              navigateDownKeyAriaLabel: '下方向键',
+              closeText: '关闭',
+              closeKeyAriaLabel: 'Esc 键',
+            },
           },
         },
       },
@@ -83,6 +93,13 @@ export default defineConfig({
     outline: false,
     docFooter: { prev: false, next: false },
     returnToTopLabel: '返回顶部',
+    skipToContentLabel: '跳到正文',
+    notFound: {
+      title: '页面不存在',
+      quote: '链接可能已经失效，回首页找找看。',
+      linkLabel: '返回首页',
+      linkText: '返回首页',
+    },
     sidebarMenuLabel: '目录菜单',
     darkModeSwitchLabel: '主题切换',
     lightModeSwitchTitle: '切换到浅色模式',
