@@ -11,12 +11,6 @@ Downloads and updates are on each work's Discord release thread. The site itself
 
 [Visit Site](https://git-yafaya.github.io/tavern/) · [Contributing Guide (ZH)](CONTRIBUTING.md)
 
-<br>
-
-<a href="https://git-yafaya.github.io/tavern/">
-  <img src="assets/home.png" alt="Yafaya Tavern Home Page" width="100%">
-</a>
-
 </div>
 
 ## Terms of Use for the Works

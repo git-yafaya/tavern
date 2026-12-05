@@ -11,12 +11,6 @@ yafaya 的 SillyTavern 作品集，收录脚本、插件、世界书和角色卡
 
 [访问网站](https://git-yafaya.github.io/tavern/) · [新增作品指南](CONTRIBUTING.md)
 
-<br>
-
-<a href="https://git-yafaya.github.io/tavern/">
-  <img src="assets/home.png" alt="Yafaya Tavern 首页截图" width="100%">
-</a>
-
 </div>
 
 ## 作品使用约定
